@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chez Maman Gnoproux</title>
+<style>body{font-family:Arial;background:#fff3d6;text-align:center;padding:15px}
+.box{background:white;border-radius:20px;padding:20px;max-width:500px;margin:auto;box-shadow:0 4px 15px #0003}
+h1{color:#e65100}button{width:100%;padding:15px;margin:8px 0;border:0;border-radius:12px;font-size:18px;font-weight:bold;color:white}
+.wa{background:#25D366}.wave{background:#1dc8cd;color:#003}select,input{width:100%;padding:12px;margin:6px 0;font-size:16px}
+.total{font-size:28px;font-weight:bold;color:#2e7d32}</style></head>
+<body><div class="box">
+<h1>🍽️ Chez Maman Gnoproux 🇨🇮</h1>
+<p><b>Venez remplir vos ventres !</b><br>Les meilleurs plats, c'est chez Maman Gnoproux</p>
+<p>🕘 9H à 18H<br>📍 Quartier Résidentiel, non loin de l'École Primaire 3<br>🚶 À venir chercher seulement</p>
+
+<label>Attiéké 100F - quantité</label>
+<input id="a" type="number" value="1" min="0">
+<label>Poisson</label>
+<select id="p"><option value="0">Sans poisson</option><option>100</option><option>200</option><option>300</option><option>500</option><option>700</option><option>900</option></select>
+<label>Alloco</label>
+<select id="al"><option value="0">Sans alloco</option><option>100</option><option>200</option><option>300</option><option>500</option><option>700</option><option>1000</option></select>
+
+<p>Ingrédients au choix :</p>
+<label><input type="checkbox" class="i" value="Tomates" checked> Tomates</label>
+<label><input type="checkbox" class="i" value="Concombre" checked> Concombre</label>
+<label><input type="checkbox" class="i" value="Oignon" checked> Oignon</label>
+<label><input type="checkbox" class="i" value="Piment"> Piment 🌶️</label>
+
+<p class="total" id="t"></p>
+<button class="wave" onclick="wave()">🌊 Payer avec Wave : 01 43 82 57 04</button>
+<button class="wa" onclick="cmd()">💬 Commander sur WhatsApp</button>
+<p>Après le paiement Wave, envoie la capture sur WhatsApp.<br>📞 05 44 23 80 44 / 01 43 82 57 04</p>
+</div>
+<script>
+function total(){let v=a.value*100+ +p.value+ +al.value;t.textContent='Total : '+v+'F';return v}
+document.oninput=total;total();
+function wave(){navigator.clipboard.writeText('0143825704');alert('Numéro Wave copié : 01 43 82 57 04\nOuvre Wave et paie '+total()+'F à Maman Gnoproux')}
+function cmd(){let ing=[...document.querySelectorAll('.i:checked')].map(x=>x.value).join(', ');
+let m=`Bonjour Maman Gnoproux, je commande :%0AAttiéké x${a.value}%0APoisson ${p.value}F%0AAlloco ${al.value}F%0AIngrédients : ${ing}%0ATotal : ${total()}F%0AJe viens chercher au quartier.`;
+location.href='https://wa.me/2250143825704?text='+m}
+</script></body></html>
